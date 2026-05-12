@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: k8s-rs
+  namespace: dev
+  annotations: kubernets.io/change-cause: "Deploy to blueapp"
+    
+
+spec:
+  minReadySeconds: 5
+  replicas: 4
+
+  selector:
+    matchLabels:
+      app: rs
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+
+  template:
+    metadata:
+      name: rspods
+      labels:
+        app: rs
+
+    spec:
+      containers:
+        - name: rs-container
+          image: nginx
+
+          ports:
+            - containerPort: 80
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+
+            successThreshold: 1
+            failureThreshold: 5
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
