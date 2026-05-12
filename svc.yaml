@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: service
+metadat:
+  name: svcdp
+spec:
+  type: Nodeport
+  selector:
+    app: rs
+  ports:
+    - port: 80
+      nodeport: 32000      
