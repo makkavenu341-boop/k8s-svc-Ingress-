@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: k8s-rs
+  name: k8s-portfolio
   namespace: prod
   annotations: 
     kubernets.io/change-cause: "Deploy to portfolio"
