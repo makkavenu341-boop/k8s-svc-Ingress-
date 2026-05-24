@@ -1,0 +1,2 @@
+FROM nginx
+ADD templatemo_578_first_portfolio /usr/share/nginx/html
