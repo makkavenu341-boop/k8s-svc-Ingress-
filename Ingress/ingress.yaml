@@ -3,7 +3,10 @@ kind: Ingress
 metadata:
   name: ingress-prod
   namespace: prod
-
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal-facing
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/terget-type: ip
 spec:
   rules:
     - http:
@@ -15,3 +18,10 @@ spec:
                 name: svc-portfolio
                 port:
                   number: 80
+          - path: /digimedia
+            pathType: Prefix
+            backend:
+              service:
+                name: svc-digimedia
+                port:
+                  number: 80        
