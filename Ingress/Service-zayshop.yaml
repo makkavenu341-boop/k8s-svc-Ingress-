@@ -9,7 +9,7 @@ spec:
   type: NodePort
 
   selector:
-    app: portfolio-app
+    app: zayshop-app
 
   ports:
     - port: 80

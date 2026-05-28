@@ -12,18 +12,18 @@ spec:
   rules:
     - http:
         paths:
-          - path: /portfolio
+          - path: /catalog
             pathType: Prefix
             backend:
               service:
-                name: svc-portfolio
+                name: svc-catalog
                 port:
                   number: 80
 
-          - path: /digimedia
+          - path: /zayshop
             pathType: Prefix
             backend:
               service:
-                name: svc-digimedia
+                name: svc-zayshop
                 port:
                   number: 80

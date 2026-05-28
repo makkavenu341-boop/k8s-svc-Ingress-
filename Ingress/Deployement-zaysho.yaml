@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: k8s-portfolio
+  name: k8s-zayshop
   namespace: prod
   annotations: 
-    kubernets.io/change-cause: "Deploy to portfolio"
+    kubernets.io/change-cause: "Deploy to zayshop"
 spec:
   minReadySeconds: 5
   replicas: 4
   selector:
     matchLabels:
-      app: portfolio-app
+      app: zayshop-app
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -18,13 +18,13 @@ spec:
       maxUnavailable: 25%
   template:
     metadata:
-      name: portfoliopods
+      name: zayshoppods
       labels:
-        app: portfolio-app
+        app: zayshop-app
     spec:
       containers:
-        - name: portfolio-container
-          image: 264786922342.dkr.ecr.ap-south-1.amazonaws.com/prod/images:portfolio
+        - name: zayshop-container
+          image: 206716568906.dkr.ecr.ap-south-1.amazonaws.com/prod/images:zayshop
           ports:
             - containerPort: 80
           imagePullPolicy: Always  
